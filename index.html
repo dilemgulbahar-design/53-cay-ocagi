@@ -453,7 +453,7 @@ function food(){const a=own(),mx=Math.min(a.length,2+Math.floor(S.day/2),5);let 
 function fry(){const n=kz(),t=R(),kind=n>1&&t<.5?'patso':'kulah',pat=kind=='kulah'&&n>2&&t>.78?'sogan':'patates',a=fown().filter(k=>kind=='patso'||MZ[k].sos),mx=Math.min(a.length,kind=='patso'?3:2),c=Math.floor(R()*(mx+1)),g=[...a].sort(()=>R()-.5).slice(0,c);return{k:'fry',kind,pat,ing:mk.filter(k=>g.includes(k))}}
 function order(){const l=[],c=lv('soguk'),s=lv('atis'),m=S.day<3?2:3;if(R()<.62)l.push(hot());const fr=kz()&&R()<.36;if(R()<(S.day<2?.4:fr?.3:.6))l.push(food());if(fr)l.push(fry());if(c&&R()<.38)l.push({k:'cold',id:pick(ck.slice(0,c))});if(s&&R()<.26)l.push({k:'snack',id:pick(nk.slice(0,s))});if(!l.length)l.push(R()<.6?hot():food());const two=l.filter(o=>o.k=='food'||o.k=='fry');return two.length>1?two:l.slice(0,m)}
 /* ---------- gün ---------- */
-const crowd=d=>d<20?Math.min(12+2*d,50):Math.min(50+3*(d-19),80),need=d=>Math.min(.6+d*.01,.75);
+const crowd=d=>d<20?Math.min(12+2*d,50):Math.min(50+3*(d-19),75),need=d=>Math.min(.6+d*.01,.75);
 /* Fikir değiştirme: FG. günden sonra her on müşteriden biri, verilmemiş bir ürününü başka bir şeyle değiştirir. */
 const FG=30;
 function yeniUrun(c,eski){const kalan=c.o.filter(o=>o!=eski),yer=k=>k=='food'||k=='fry',adi=o=>o.k+txt(o);
